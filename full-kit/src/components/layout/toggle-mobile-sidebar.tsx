@@ -3,7 +3,7 @@
 import { PanelLeft } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { useSidebar } from "@/components/ui/sidebar"
+import { useSidebar } from "@/components/ui/sidebar-resizable"
 
 export function ToggleMobileSidebar() {
   const { isMobile, openMobile, setOpenMobile } = useSidebar()

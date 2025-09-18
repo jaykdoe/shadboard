@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth"
 
 import { i18n } from "@/configs/i18n"
 import { authOptions } from "@/configs/next-auth"
+import { getDictionary } from "@/lib/get-dictionary"
 import { cn } from "@/lib/utils"
 
 import "../globals.css"
@@ -53,6 +54,8 @@ export default async function RootLayout(props: {
   const session = await getServerSession(authOptions)
   const direction = i18n.localeDirection[params.lang]
 
+  const dictionary = await getDictionary(params.lang)
+
   return (
     <html lang={params.lang} dir={direction} suppressHydrationWarning>
       <body
@@ -63,7 +66,12 @@ export default async function RootLayout(props: {
           cairoFont.variable // Include Cairo font variable
         )}
       >
-        <Providers locale={params.lang} direction={direction} session={session}>
+        <Providers
+          locale={params.lang}
+          direction={direction}
+          session={session}
+          dictionary={dictionary}
+        >
           {children}
           <Toaster />
           <Sonner />

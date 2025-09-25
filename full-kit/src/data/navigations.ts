@@ -19,6 +19,11 @@ export const navigationsData: NavigationType[] = [
         href: "/dashboards/ecommerce",
         iconName: "ShoppingCart",
       },
+      {
+        title: "Snap2Grid",
+        href: "/dashboards/grid",
+        iconName: "Grid3x3",
+      },
     ],
   },
   {

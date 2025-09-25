@@ -1,0 +1,35 @@
+/* Our custom styles */
+.layout-container {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.layout {
+  height: 100%;
+}
+
+.grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top, width, height;
+}
+
+.grid-item-header {
+  z-index: 10;
+}
+
+/* Drawer styles */
+.drawer-content {
+  width: 400px;
+  max-width: 100%;
+}
+
+/* Dark mode styles */
+.dark .layout-container {
+  background-color: #1a1a1a;
+}
+
+.dark .grid-item {
+  background-color: #2a2a2a;
+  border-color: #3a3a3a;
+}

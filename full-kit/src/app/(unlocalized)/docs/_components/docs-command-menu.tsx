@@ -4,6 +4,7 @@ import { Fragment, useCallback, useEffect, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { useMedia } from "react-use"
 import { ChevronDown, Search } from "lucide-react"
+import { cookies } from "next/headers";
 
 import type { NavigationNestedItem, NavigationRootItem } from "@/types"
 import type { DialogProps } from "@radix-ui/react-dialog"
@@ -36,14 +37,20 @@ interface DocsCommandMenuProps extends DialogProps {
   buttonClassName?: string
 }
 
-export function DocsCommandMenu({
+export async function DocsCommandMenu({
   buttonClassName,
   ...props
 }: DocsCommandMenuProps) {
+  const cookieStore = await cookies();
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const router = useRouter()
   const isLargeOrLarger = useMedia("(min-width: 1024px)")
+
+  const sidebarState = cookieStore.get("sidebar:state")?.value;
+  //* get sidebar width from cookie
+  const sidebarWidth = cookieStore.get("sidebar:width")?.value;
+  const isSidebarLargeOrLarger = sidebarWidth && parseInt(sidebarWidth) >= 640;
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -127,7 +134,7 @@ export function DocsCommandMenu({
 
   return (
     <>
-      {isLargeOrLarger ? (
+      {isSidebarLargeOrLarger ? (
         <Button
           variant="outline"
           className={cn(
@@ -138,7 +145,7 @@ export function DocsCommandMenu({
           {...props}
         >
           <Search className="me-2 h-4 w-4" />
-          <span>Search...</span>
+          <span>{sidebarState}</span>
           <Keyboard className="ms-auto">K</Keyboard>
         </Button>
       ) : (

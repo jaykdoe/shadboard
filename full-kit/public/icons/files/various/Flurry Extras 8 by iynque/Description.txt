@@ -1,0 +1,31 @@
+Feel free to request icons for the apps that you use! ...No seriously... I hate picking out apps myself. :D Make my job easier and request icons you'll actually use.
+
+Designed to work with other Flurry & Phoney iPhone-style icons. Some are just the original/iOS icon reformatted for Flurry/Desktops. From left-to-right, top-to-bottom:
+-Monosnap
+-123D Design
+-123D Make
+-Pocket
+-RSS Notifier
+-Jigsaw
+-CSR Racing
+-GL Golf
+-Memory Freer
+-RAID Utility
+-Byte Controller
+-Google Music Manager
+-Gravilux
+-Norrkross MorphX
+-Paparazzi!
+-Desktop Wizard
+-Eye-Fi Orange
+-Eye-Fi Helper
+-Eye-Fi Center
+-Caffeine
+-Bridge Constructor
+-Copy app
+
+• Includes .ICNS (Mac), .ico (Windows), and an iContainer for CandyBar
+• Maximum resolution 1024 x 1024
+
+Flurry by The Iconfactory
+Phoney by Matthew Rex Downham

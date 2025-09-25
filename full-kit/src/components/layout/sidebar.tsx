@@ -128,7 +128,7 @@ export function Sidebar({ dictionary }: { dictionary: DictionaryType }) {
   return (
     <SidebarWrapper side={isRTL ? "right" : "left"}>
       <SidebarHeader>
-        <Link
+        {/* <Link
           href={ensureLocalizedPathname("/", locale)}
           className="w-fit flex text-foreground font-black p-2 pb-0 mb-2"
           onClick={() => isMobile && setOpenMobile(!openMobile)}
@@ -141,7 +141,7 @@ export function Sidebar({ dictionary }: { dictionary: DictionaryType }) {
             className="dark:invert"
           />
           <span>Shadboard</span>
-        </Link>
+        </Link> */}
         <CommandMenu dictionary={dictionary} buttonClassName="max-w-full" />
       </SidebarHeader>
       <ScrollArea>

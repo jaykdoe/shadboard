@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { IconContext } from 'react-icons';
 
-interface DynamicIconProps {
+export interface DynamicIconProps {
   iconName: string | undefined;
   size?: number;
   color?: string;
@@ -81,7 +81,7 @@ interface DynamicIconProps {
   onTimeUpdate?: () => void;
   onAbort?: () => void
 }
-export const DynamicIcon = ({ iconName = 'fa/FaFileExcel', size = 32, color = 'currentColor', strokeWidth = 1, strokeColor = 'currentColor', strokeDasharray = "none", fill = 'none' }: DynamicIconProps) => {
+export const DynamicIcon = ({ iconName = 'bs/BsPlusSquareDotted', size = 32, color = 'currentColor', strokeWidth = 1, strokeColor = 'currentColor', strokeDasharray = "none", fill = 'none' }: DynamicIconProps) => {
   const [icon, setIcon] = useState('bs/BsPlusSquareDotted');
   const [library, setLibrary] = useState('bs');
   const [iconComponent, setIconComponent] = useState('BsPlusSquareDotted');

@@ -1,0 +1,163 @@
+@import "@radix-ui/colors/black-alpha.css";
+@import "@radix-ui/colors/mauve.css";
+@import "@radix-ui/colors/violet.css";
+
+.ContextMenuTrigger {
+	display: block;
+	border: 2px white dashed;
+	color: white;
+	border-radius: 4px;
+	font-size: 15px;
+	user-select: none;
+	padding: 45px 0;
+	width: 300px;
+	text-align: center;
+    background-color: hsla(0, 0%, 5%, 0.7);
+    backdrop-filter: blur(10px);
+}
+
+.ContextMenuContent,
+.ContextMenuSubContent {
+	min-width: 220px;
+    background-color: hsla(0, 0%, 5%, 0.7);
+    backdrop-filter: blur(10px);
+	border-radius: 6px;
+	overflow: hidden;
+	padding: 5px;
+	box-shadow:
+		0px 10px 38px -10px rgba(22, 23, 24, 0.35),
+		0px 10px 20px -15px rgba(22, 23, 24, 0.2);
+}
+
+.ContextMenuItem,
+.ContextMenuCheckboxItem,
+.ContextMenuRadioItem,
+.ContextMenuSubTrigger {
+	font-size: 13px;
+	line-height: 1;
+	color: var(--violet-11);
+	border-radius: 3px;
+	display: flex;
+	align-items: center;
+	height: 25px;
+	padding: 0 5px;
+	position: relative;
+	padding-left: 25px;
+	user-select: none;
+	outline: none;
+}
+.ContextMenuSubTrigger[data-state="open"] {
+	background-color: var(--violet-4);
+	color: var(--violet-11);
+}
+.ContextMenuItem[data-disabled],
+.ContextMenuCheckboxItem[data-disabled],
+.ContextMenuRadioItem[data-disabled],
+.ContextMenuSubTrigger[data-disabled] {
+	color: var(--mauve-8);
+	pointer-events: "none";
+}
+.ContextMenuItem[data-highlighted],
+.ContextMenuCheckboxItem[data-highlighted],
+.ContextMenuRadioItem[data-highlighted],
+.ContextMenuSubTrigger[data-highlighted] {
+	background-color: var(--violet-9);
+	color: var(--violet-1);
+}
+
+.ContextMenuLabel {
+	padding-left: 25px;
+	font-size: 12px;
+	line-height: 25px;
+	color: hsla(0, 0%, 77%, 1);
+}
+
+.ContextMenuSeparator {
+	height: 1px;
+    background-color: hsla(0, 0%, 20%, 0.7);
+    backdrop-filter: blur(10px);
+	margin: 5px;
+}
+
+.ContextMenuItemIndicator {
+	position: absolute;
+	left: 0;
+	width: 25px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.RightSlot {
+	margin-left: auto;
+	padding-left: 20px;
+	color: var(--mauve-11);
+}
+[data-highlighted] > .RightSlot {
+	color: white;
+}
+[data-disabled] .RightSlot {
+	color: var(--mauve-8);
+}
+
+/* styles.css */
+.ContextMenuContent {
+	animation-duration: 2s;
+	animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ContextMenuContent[data-side="top"] {
+	animation-name: slideUp;
+}
+.ContextMenuContent[data-side="bottom"] {
+	animation-name: slideDown;
+}
+.ContextMenuContent[data-side="left"] {
+	animation-name: slideLeft;
+}
+.ContextMenuContent[data-side="right"] {
+	animation-name: slideRight;
+}
+
+@keyframes slideUp {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}

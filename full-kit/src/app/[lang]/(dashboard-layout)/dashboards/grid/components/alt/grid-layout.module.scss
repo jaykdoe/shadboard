@@ -1,0 +1,160 @@
+.layout-container {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .layout-container.show-grid::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: 30px 30px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .layout {
+    min-height: 100%;
+  }
+  
+  .grid-item {
+    transition: all 200ms ease;
+    transition-property: left, top, width, height;
+    z-index: 50;
+  }
+  
+  // .react-grid-item.react-grid-placeholder {
+  //   background: #87cefa;
+  //   opacity: 0.2;
+  //   transition-duration: 100ms;
+  //   z-index: 2;
+  //   -webkit-user-select: none;
+  //   -moz-user-select: none;
+  //   -ms-user-select: none;
+  //   -o-user-select: none;
+  //   user-select: none;
+  // }
+  
+  .react-grid-item.react-grid-placeholder {
+    background: rgba(135, 206, 250, 0.3);
+    border: 2px dashed #4299e1;
+    opacity: 0.6;
+    transition-duration: 100ms;
+    z-index: 2;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -o-user-select: none;
+    user-select: none;
+  }
+
+  .react-grid-item.react-draggable-dragging {
+    z-index: 3;
+    transition: none;
+  }
+  
+  .react-grid-item.react-grid-placeholder {
+    background: rgba(135, 206, 250, 0.3);
+    border: 2px dashed #4299e1;
+    opacity: 0.6;
+  }
+
+  .react-grid-item > .react-resizable-handle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    bottom: 0;
+    right: 0;
+    background: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/Pgo8IS0tIEdlbmVyYXRvcjogQWRvYmUgRmlyZXdvcmtzIENTNiwgRXhwb3J0IFNWRyBFeHRlbnNpb24gYnkgQWFyb24gQmVhbGwgKGh0dHA6Ly9maXJld29ya3MuYWJlYWxsLmNvbSkgLiBWZXJzaW9uOiAwLjYuMSAgLS0+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+CjxzdmcgaWQ9IlVudGl0bGVkLVBhZ2UlMjAxIiB2aWV3Qm94PSIwIDAgNiA2IiBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjojZmZmZmZmMDAiIHZlcnNpb249IjEuMSIKCXhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHhtbDpzcGFjZT0icHJlc2VydmUiCgl4PSIwcHgiIHk9IjBweCIgd2lkdGg9IjZweCIgaGVpZ2h0PSI2cHgiCj4KCTxnIG9wYWNpdHk9IjEiPgoJCTxwYXRoIGQ9Ik0gNiA2IEwgMCA2IEwgMCA0LjIgTCA0IDQuMiBMIDQuMiA0LjIgTCA0LjIgMCBMIDYgMCBMIDYgNiBMIDYgNiBaIiBmaWxsPSIjZjQzZjVlZmYiLz4KCTwvZz4KPC9zdmc+");
+    background-position: bottom right;
+    padding: 0 3px 3px 0;
+    background-repeat: no-repeat;
+    background-origin: content-box;
+    box-sizing: border-box;
+    cursor: se-resize;
+  }
+  
+  /* Grid Item Styles */
+.grid-item-header {
+  z-index: 10;
+}
+
+  /* Drawer styles */
+  .drawer-content {
+    width: 400px;
+    max-width: 100%;
+  }
+  
+  
+  .grid-container {
+
+    display: grid;
+  
+    grid-template-columns: repeat(auto-fit, minmax(30px, 1fr)); /* Adjust '100px' for desired minimum cell size */
+  
+    width: 100vw; /* Occupy full viewport width */
+  
+    height: 100vh; /* Occupy full viewport height */
+  
+    overflow: hidden; /* Hide overflowing cells */
+  
+    /* Optional: Add background color to the grid container */
+    background-color: #f0f0f0;
+  
+    /* Optional: Add padding to the grid container */
+    padding: 20px;
+  
+    /* Optional: Add border to the grid container */
+    border: 1px solid #ccc;
+  
+    /* Optional: Add box shadow to the grid container */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+    /* Optional: Add rounded corners to the grid container */
+    border-radius: 8px;
+  
+    /* Optional: Add margin to the grid container */
+    margin: 20px;
+  
+    /* Optional: Add animation to the grid container */
+    transition: transform 0.3s ease-in-out;
+  
+    /* Optional: Add hover effect to the grid container */
+    &:hover {
+      transform: scale(1.05);
+    }
+  
+    /* Optional: Add media queries for responsive design */
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Adjust '150px' for desired minimum cell size */
+    }
+  
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Adjust '200px' for desired minimum cell size */
+    }
+  
+    @media (min-width: 1280px) {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Adjust '250px' for desired minimum cell size */
+    }
+  
+    @media (min-width: 1536px) {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Adjust '300px' for desired minimum cell size */
+    }
+  
+    @media (min-width: 1920px) {
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Adjust '350px' for desired minimum cell size */
+    }
+  
+    @media (min-width: 2560px) {
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* Adjust '400px' for desired minimum cell size */
+    }
+  
+    @media (min-width: 3840px) {
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); /* Adjust '500px' for desired minimum cell size */
+    }
+  }

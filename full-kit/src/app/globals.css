@@ -287,3 +287,16 @@ aside.EmojiPickerReact {
   border-radius: var(--radius);
   border-width: 1px;
 }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.selectNoArrow {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  text-indent: 1px;
+  text-overflow: '';
+}

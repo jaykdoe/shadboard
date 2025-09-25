@@ -1,6 +1,7 @@
 {
   "navigation": {
     "dashboards": "Dashboards",
+    "snap2grid": "Snap2Grid",
     "analytics": "Analytics",
     "crm": "CRM",
     "ecommerce": "eCommerce",

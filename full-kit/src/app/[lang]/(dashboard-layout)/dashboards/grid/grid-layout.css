@@ -1,0 +1,97 @@
+.react-grid-item.react-grid-placeholder {
+  background: #ccc !important;
+  opacity: 0.3;
+  transition-duration: 100ms;
+  z-index: 2;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.react-grid-item > .react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  bottom: 0;
+  right: 0;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2IDYwIj48cGF0aCBkPSJNNiAwTDAgNkw2IDZWMHoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNiAwTDAgNkw2IDZWMHoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTIpIiBmaWxsPSIjZmZmIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAyNCkiIGZpbGw9IiNmZmYiIGQ9Ik02IDBMMCA2TDYgNlYweiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMzYpIiBmaWxsPSIjZmZmIiBkPSJNNiAwTDAgNkw2IDZWMHoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDQ4KSIgZmlsbD0iI2ZmZiIgZD0iTTYgMEwwIDZMNiA2VjB6Ii8+PC9zdmc+")
+    no-repeat;
+  background-position: bottom right;
+  padding: 0 3px 3px 0;
+  background-origin: content-box;
+  box-sizing: border-box;
+  cursor: se-resize;
+}
+
+.react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 3; /* Ensure dragging item is above others */
+}
+
+.react-grid-item.react-resizable-resizing {
+  transition: none;
+}
+
+.react-grid-item.static {
+  background: #cce;
+}
+
+.layout-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Hide overflow from grid items */
+}
+
+.responsive-grid-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.1;
+}
+
+.responsive-grid-lines .grid-column-line,
+.responsive-grid-lines .grid-row-line {
+  position: absolute;
+  background-color: currentColor; /* Use current text color for lines */
+}
+
+.responsive-grid-lines .grid-column-line {
+  width: 1px;
+  height: 100%;
+}
+
+.responsive-grid-lines .grid-row-line {
+  width: 100%;
+  height: 1px;
+}
+
+/* Specific z-index for window items */
+.react-grid-item[data-type="window"] {
+  z-index: 2; /* Windows appear above other items */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Enhanced shadow */
+}
+
+/* Ensure other item types are below windows but above grid lines */
+.react-grid-item[data-type="bookmark"],
+.react-grid-item[data-type="file"],
+.react-grid-item[data-type="folder"] {
+  z-index: 1;
+}
+
+/* Dragging visual feedback */
+.react-grid-item.react-draggable-dragging[data-type="window"] {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.08);
+}
+
+.react-grid-item.react-draggable-dragging[data-type="bookmark"],
+.react-grid-item.react-draggable-dragging[data-type="file"],
+.react-grid-item.react-draggable-dragging[data-type="folder"] {
+  opacity: 0.8;
+  transform: scale(1.02);
+}

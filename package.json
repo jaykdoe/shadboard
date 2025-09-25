@@ -17,5 +17,8 @@
     "@commitlint/config-conventional": "^19.8.0",
     "@semantic-release/github": "^11.0.1",
     "semantic-release": "^24.2.3"
+  },
+  "dependencies": {
+    "next": "^15.5.4"
   }
 }

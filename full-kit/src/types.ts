@@ -167,3 +167,10 @@ export type SignInFormType = z.infer<typeof SignInSchema>
 export type VerifyEmailFormType = z.infer<typeof VerifyEmailSchema>
 
 export type ComingSoonFormType = z.infer<typeof ComingSoonSchema>
+
+export type LayoutOffset =
+  | "sideLeft"
+  | "main"
+  | "sideRight"
+  | "detail"
+  | "console";

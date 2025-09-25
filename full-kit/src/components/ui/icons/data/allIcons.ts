@@ -1,4 +1,4 @@
-const Icons = () => {
+export const Icons = () => {
     return(
     [
     {

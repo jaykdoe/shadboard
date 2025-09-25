@@ -1,0 +1,64 @@
+Designed to work with other Flurry & Phoney iPhone-style icons. Some are just the original/iOS icon reformatted for Flurry/Desktops. From left-to-right, top-to-bottom:
+-Delineato
+-The Cave
+-Morph Age
+-Ocean Waves
+-App Zapp Sync
+-Printer
+-Printer Utility
+-Lab Tick
+-Brightness
+-Processing
+-Pixie
+-iDisplay
+-Degrees
+-Meteorologist
+-Discovr Books
+-Discovr Apps
+-Discovr Music
+-iExplorer
+-Xmart Volume
+-Join Together
+-VueScan
+-Sonic Mood
+-Adobe Stock Photos
+-Sapiens
+-Narrator
+-Hash Drop
+-Growl Voice
+-Bamboo Utility
+-AirPhones
+-MindNode
+-Printer Pro
+-Quick Look Droplet
+-Microsoft Document Connection
+-iBarcoder
+-Concentrate
+-ColorStrokes
+-Posterino
+-Reference Tracker
+-Contacts Cleaner
+-Think
+-Folder Actions Setup
+-Folder Actions Setup-Alt
+-MacPilot
+-Meme Generator
+-Apple Remote
+-Spirited Away
+-Dock Dodger
+-Coconut Battery
+-Growl Version Detective
+-OsTrack
+-MemoryScope
+-Bodega
+-Cinch
+-Thumbs
+-Print CD
+-KeyboardCleanTool
+-Pacifist
+
+• Includes .ICNS (Mac), .ico (Windows), and an iContainer for CandyBar
+• Maximum resolution 1024 x 1024
+
+Flurry by David Lanham & Louie Mantia @ The Iconfactory
+Phoney by Matthew Rex Downham

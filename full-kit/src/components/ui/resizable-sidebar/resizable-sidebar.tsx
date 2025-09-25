@@ -30,6 +30,8 @@ import {
   Trash2,
 } from "lucide-react"
 
+import { Separator } from "@/components/ui/separator"
+import { AnimatedThemeToggler } from "@/components/animations/animated-theme-switch"
 import type { DictionaryType } from "@/lib/get-dictionary"
 import type {
   LocaleType,
@@ -86,7 +88,21 @@ import {
 } from "@/components/ui/sidebar-resizable"
 import { DynamicIcon } from "@/components/dynamic-icon"
 import { CommandMenu } from "@/components/layout/command-menu"
+import type { VisibilityState, LayoutOffset } from '@/lib/types';
+import type { SidebarProps } from "@/components/ui/sidebar"
+import { motion, AnimatePresence, useAnimate } from 'framer-motion';
+import InterfaceSettings from './InterfaceSettings';
 
+export type LeftToolbarState = 'closed' | 'icons' | 'full';
+interface LefSidebarProps extends React.HTMLAttributes<HTMLDivElement>, SidebarProps {
+  state: LeftToolbarState;
+  onSetState: (state: LeftToolbarState) => void;
+  headerVisibility: VisibilityState;
+  onHeaderVisibilityChange: (value: VisibilityState) => void;
+  footerVisibility: VisibilityState;
+  onFooterVisibilityChange: (value: VisibilityState) => void;
+  children?: React.ReactNode;
+}
 // This is sample data.
 const data = {
   user: {
@@ -220,9 +236,21 @@ const data = {
 export function AppSidebar({
   children,
   dictionary,
+  state,
+  onSetState,
+  headerVisibility,
+  onHeaderVisibilityChange,
+  footerVisibility,
+  onFooterVisibilityChange,
 }: {
-  children: React.ReactNode
+  children?: React.ReactNode
   dictionary: DictionaryType
+  state: LeftToolbarState;
+  onSetState: (state: LeftToolbarState) => void;
+  headerVisibility: VisibilityState;
+  onHeaderVisibilityChange: (value: VisibilityState) => void;
+  footerVisibility: VisibilityState;
+  onFooterVisibilityChange: (value: VisibilityState) => void;
 }) {
   const [activeTeam, setActiveTeam] = React.useState(data.teams[0])
   const pathname = usePathname()
@@ -364,7 +392,7 @@ export function AppSidebar({
               </DropdownMenu>
             </SidebarMenuItem>
           </SidebarMenu>
-          <Link
+          {/* <Link
             href={ensureLocalizedPathname("/", locale)}
             className="w-fit flex text-foreground font-black p-2 pb-0 mb-2"
             onClick={() => isMobile && setOpenMobile(!openMobile)}
@@ -377,9 +405,23 @@ export function AppSidebar({
               className="dark:invert"
             />
             <span>Shadboard</span>
-          </Link>
+          </Link> */}
           <CommandMenu dictionary={dictionary} buttonClassName="max-w-full" />
+          <AnimatedThemeToggler className="ml-4 mt-2" />
+                     {/* {state === 'full' && ( */}
+             <motion.div className="mt-2 border-t">
+
+                <InterfaceSettings  
+                    headerVisibility={headerVisibility}
+                    onHeaderVisibilityChange={onHeaderVisibilityChange}
+                    footerVisibility={footerVisibility}
+                    onFooterVisibilityChange={onFooterVisibilityChange}
+                />
+             </motion.div>
+           {/* )} */}
+          <Separator className="my-2" />
         </SidebarHeader>
+         <ScrollArea>
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>Platform</SidebarGroupLabel>
@@ -464,6 +506,7 @@ export function AppSidebar({
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
+                 
           </SidebarGroup>
           {navigationsData.map((nav) => {
             const title = getDictionaryValue(
@@ -486,7 +529,9 @@ export function AppSidebar({
               </SidebarGroup>
             )
           })}
+
         </SidebarContent>
+        </ScrollArea>
         <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>

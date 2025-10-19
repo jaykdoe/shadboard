@@ -16,7 +16,7 @@
     "lint:fix": "next lint --fix",
     "format": "prettier --ignore-path .gitignore --write .",
     "migrate": "pnpm exec prisma migrate dev",
-    "postinstall": "prisma generate"
+    "postbuild": "prisma generate"
   },
   "engines": {
     "node": ">=22",

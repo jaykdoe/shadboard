@@ -35,15 +35,13 @@
 //     const [gridSize, setGridSize] = useState((windowWidth / 64));
 //     // const updateSize = useCallback(() => setGridSize(windowWidth / 64));
 
-
 //     useEffect(() => {
 //       setWindowWidth(window.innerWidth);
 //       // window.addEventListener("resize", updateSize);
 //       // return () => window.removeEventListener("resize", updateSize);
 //     }, []);
-  
-// // updateSize();
 
+// // updateSize();
 
 //   return (
 //     <SidebarProvider>
@@ -92,88 +90,53 @@
 
 //           {/* </div> */}
 //           <div className="min-h-[100vh] flex-1 rounded-xl bg-muted/50 md:min-h-min" />
-          
+
 //         </div>
 //       </SidebarInset>
 //     </SidebarProvider>
 //   )
 // }
-'use client';
+"use client"
 
 // DEPENDANCIES
-import React, { useState, useCallback, useEffect, useRef, useMemo, Suspense } from "react"
+import React, {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import dynamic from "next/dynamic"
-import { Responsive, WidthProvider } from "react-grid-layout"
-import { DndContext, DragEndEvent } from '@dnd-kit/core'
 import { useAlert } from "@/app/hook/AlertContext"
+import { DndContext, DragEndEvent } from "@dnd-kit/core"
+import { Responsive, WidthProvider } from "react-grid-layout"
+
 import "react-grid-layout/css/styles.css"
 import "react-resizable/css/styles.css"
-import { useCanvas } from "../hook/useCanvas";
-import useCanvasCursor from "@/app/hook/useCanvasCursor.js"
+
+// import GridItem from "@/app/dashboard/NewGridItem"
+import GridItem from "@/app/dashboard/GridItem"
+import { Toaster, toast } from "sonner"
 
 // BASIC COMPONENTS
 import { Button } from "@/components/ui/button"
+import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer"
 // import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
-import { Toaster, toast } from 'sonner'
-import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer"
-
+import { useCanvas } from "../hook/useCanvas"
 // GRID COMPONENTS
-import GridLayoutComponent from "./grid-layout-component";
-// import GridItem from "@/app/dashboard/NewGridItem"
-import GridItem from "@/app/dashboard/GridItem"
+import GridLayoutComponent from "./grid-layout-component"
+import useCanvasCursor from "@/app/hook/useCanvasCursor.js"
 // import GridItem from "@/app/dashboard/AddGridItem"
 // import GridItem from "@/app/dashboard/add-grid-item"
 // import GridItem from "@/app/dashboard/grid-item"
 // import TabbedWindowManager from "./grid-item-tabbed-window"
 // import GridItem from "@/app/dashboard/GridItemFlip"
 import "../GRID/app/grid-layout.css"
-// import GridItem from "./grid-item"
-import LayoutDrawer from "./layout-drawer"
-import ResponsiveGrid from "../GRID/app/responsive-grid"
-import { GridColumns } from "@/app/dashboard/components/popovers/popover-form"
-import { ThemeToggle } from "./theme-toggle"
-import { ColumnAdjuster } from "./column-adjuster"
 
-//CUSTOM ICONS
-import { AnimatedCircleCheckmark } from "./components/icons/animated-circle-checkmark"
-import { AnimatedCircleError } from "./components/icons/animated-circle-error"
-import { AnimatedCircleX } from "./components/icons/animated-circle-x"
-import { Check } from "./components/icons/animated-check"
 import { CircleX, X } from "lucide-react"
-import SwitchTheme from "@/app/dashboard/components/icons/animated-theme-toggle"
-import GridSwitch from "@/app/dashboard/components/icons/animated-grid-icon-toggle"
-import { GridIcon } from "@/app/dashboard/components/icons/animated-grid"
-import { AnimatedGridToggle } from "@/app/dashboard/components/icons/animated-grid-toggle"
 
-// import { NewWidgetMenu3 } from "@/components/ui/new-widget-menu/new-widget-menus";
-// import FloatingMenu from "@/components/ui/new-widget-menu/animated-floating-menu";
-// import { Item } from "@/app/app/components/widgets/dndKit/snapToGrid/components/Item/Item"
-import NewWidget from "../../app/app/components/widgets/gridstack/oldWidget.js" // "@/app/app/components/widgets/gridstack/newWwidget.jsx"
-
-// CUSTOM COMPONENTS
-import TaskBar from "@/app/dashboard/components/windows11/components/TaskBar"
-// import TaskBar from "@/app/dashboard/components/windows11-alt/TaskBar/index"
-import GlassIconsDemo from "@/components/aa-reactbits/glass-icons/demo"
-import BatteryAnimatedIcon from "./components/icons/animated-battery"
-// import ResizableWindow from "@/components/ui/windows/resizable-window"
-// import WindowManager from "@/components/ui/resizable-window/manager/window-manager"
-// import ResizableWindow from "@/app/dashboard/components/resizable-window/resizable-window"
-// import { TabbedWindowManager } from "./grid-item-tabbed-window"
-import Window from './components/window/Window'
-import { ContextMenu, ContextMenuTrigger } from "@/components/cuicui/ui/cuicui/application-ui/context-menu/mac-os-context-menu/mac-os-context-menu";
-import PreviewMacOsContextMenu from "@/components/cuicui/ui/cuicui/application-ui/context-menu/mac-os-context-menu/mac-os-context-menu.altvariant";
-import ResizableWindow from "@/app/dashboard/components/resizable-window/resizable-window-item"
-import WallpaperMain from "@/app/app/components/wallpaper/main"
-import { FamilyButtonDemo } from "@/app/app/components/buttons/family-button"
-import { RaycastCMDK  }from "@/components/ui/cmdk/menus/raycast"
-import Page from '@/app/comments/components/Page.js';
-// import DockAnimation from "@/app/dashboard/components/dock-menu/docker-menu"
-import DockAnimation from "@/components/ui/docks/macos-dock"
-import GlassmorphismDock from "@/components/ui/docks/glassmorphism-dock/page"
-import DynamicIslandTodo from "@/components/v0/dynamic-todo/DynamicIslandTodo"
-// SIDEBAR COMPONENTS
-import { AppSidebar } from "@/components/app-sidebar"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -182,25 +145,80 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
+import { RaycastCMDK } from "@/components/ui/cmdk/menus/raycast"
+import GlassmorphismDock from "@/components/ui/docks/glassmorphism-dock/page"
+// import DockAnimation from "@/app/dashboard/components/dock-menu/docker-menu"
+import DockAnimation from "@/components/ui/docks/macos-dock"
 import { Separator } from "@/components/ui/separator"
+// SIDEBAR COMPONENTS
+import { AppSidebar } from "@/components/ui/sidebar16/app-sidebar"
 import {
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
-import { SidebarDemo }from "@/app/dashboard/components/sidebar/demo"
+// import { NewWidgetMenu3 } from "@/components/ui/new-widget-menu/new-widget-menus";
+// import FloatingMenu from "@/components/ui/new-widget-menu/animated-floating-menu";
+// import { Item } from "@/app/app/components/widgets/dndKit/snapToGrid/components/Item/Item"
+import NewWidget from "../../app/app/components/widgets/gridstack/oldWidget.js" // "@/app/app/components/widgets/gridstack/newWwidget.jsx"
+
+import BatteryAnimatedIcon from "./components/icons/animated-battery"
+import { Check } from "./components/icons/animated-check"
+//CUSTOM ICONS
+import { AnimatedCircleCheckmark } from "./components/icons/animated-circle-checkmark"
+import { AnimatedCircleError } from "./components/icons/animated-circle-error"
+import { AnimatedCircleX } from "./components/icons/animated-circle-x"
+// import ResizableWindow from "@/components/ui/windows/resizable-window"
+// import WindowManager from "@/components/ui/resizable-window/manager/window-manager"
+// import ResizableWindow from "@/app/dashboard/components/resizable-window/resizable-window"
+// import { TabbedWindowManager } from "./grid-item-tabbed-window"
+import Window from "./components/window/Window"
+import { FamilyButtonDemo } from "@/app/app/components/buttons/family-button"
+import WallpaperMain from "@/app/app/components/wallpaper/main"
+import Page from "@/app/comments/components/Page.js"
+import { GridIcon } from "@/app/dashboard/components/icons/animated-grid"
+import GridSwitch from "@/app/dashboard/components/icons/animated-grid-icon-toggle"
+import { AnimatedGridToggle } from "@/app/dashboard/components/icons/animated-grid-toggle"
+import SwitchTheme from "@/app/dashboard/components/icons/animated-theme-toggle"
+import { GridColumns } from "@/app/dashboard/components/popovers/popover-form"
+import ResizableWindow from "@/app/dashboard/components/resizable-window/resizable-window-item"
+import { SidebarDemo } from "@/app/dashboard/components/sidebar/demo"
+// CUSTOM COMPONENTS
+import TaskBar from "@/app/dashboard/components/windows11/components/TaskBar"
 // import TabbedWindowManager from "@/app/dashboard/grid-item-tabbed-window"
 import GlassFolder from "@/components/aa-reactbits/glass-icons/GlassFolder"
+// import TaskBar from "@/app/dashboard/components/windows11-alt/TaskBar/index"
+import GlassIconsDemo from "@/components/aa-reactbits/glass-icons/demo"
 // import { InteractiveGridPattern } from "@/components/canvas/grid/interactive-grid"
 // import MiniIconSelector from "@/components/ui/dynamic-icons/icon-selector/mini-selector/mini-icon-selector"
 import Switch from "@/components/auiverse/switches/smooth-switch"
+import {
+  ContextMenu,
+  ContextMenuTrigger,
+} from "@/components/cuicui/ui/cuicui/application-ui/context-menu/mac-os-context-menu/mac-os-context-menu"
+import PreviewMacOsContextMenu from "@/components/cuicui/ui/cuicui/application-ui/context-menu/mac-os-context-menu/mac-os-context-menu.altvariant"
+import DynamicIslandTodo from "@/components/v0/dynamic-todo/DynamicIslandTodo"
+import ResponsiveGrid from "../GRID/app/responsive-grid"
+import { ColumnAdjuster } from "./column-adjuster"
+// import GridItem from "./grid-item"
+import LayoutDrawer from "./layout-drawer"
+import { ThemeToggle } from "./theme-toggle"
 
-const ShaderToyBG = dynamic(() => import("@/components/ui/shader-toy/app/page"), { suspense: true }) 
-const MainList = dynamic(() => import("@/app/app/components/menu/mainList"), { ssr: false })
-const LogoOutline = dynamic(() => import("@/app/app/components/canvas/outline/outline"), { ssr: false });
-const ControlComponents = dynamic(() => import("@/app/app/controller/controlComponents"), { ssr: false });
-
-
+const ShaderToyBG = dynamic(
+  () => import("@/components/ui/shader-toy/app/page"),
+  { suspense: true }
+)
+const MainList = dynamic(() => import("@/app/app/components/menu/mainList"), {
+  ssr: false,
+})
+const LogoOutline = dynamic(
+  () => import("@/app/app/components/canvas/outline/outline"),
+  { ssr: false }
+)
+const ControlComponents = dynamic(
+  () => import("@/app/app/controller/controlComponents"),
+  { ssr: false }
+)
 
 const ResponsiveGridLayout = WidthProvider(Responsive)
 
@@ -228,17 +246,27 @@ export default function GridLayoutComponents() {
   // const { canvasRef, setCanvasRef } = useCanvas();
   const [isMounted, setIsMounted] = useState(false)
   const containerRef = useRef(null)
-  const { openAlert, toastAlert, closeAlert }: any = useAlert();
-  const [selectedIcon, setSelectedIcon] = useState("lu/LuAlarmClockCheck")  
+  const { openAlert, toastAlert, closeAlert }: any = useAlert()
+  const [selectedIcon, setSelectedIcon] = useState("lu/LuAlarmClockCheck")
   const [windows, setWindows] = useState([
-    { id: '1', title: 'Window 1', content: 'Content for Window 1', position: { x: 1, y: 1 } },
+    {
+      id: "1",
+      title: "Window 1",
+      content: "Content for Window 1",
+      position: { x: 1, y: 1 },
+    },
   ])
   const [folder, setFolder] = useState([
-    { id: '1', title: 'Folder1', content: 'Content for Folder 1', position: { x: 1, y: 1} },
+    {
+      id: "1",
+      title: "Folder1",
+      content: "Content for Folder 1",
+      position: { x: 1, y: 1 },
+    },
   ])
   // Create ResponsiveGridLayout component using useMemo
   // const ResponsiveGridLayout = useMemo(() => WidthProvider(Responsive), [])
-  
+
   // useEffect(() => {
   //   setIsMounted(true)
   // }, [])
@@ -257,42 +285,40 @@ export default function GridLayoutComponents() {
   //   window.addEventListener("resize", updateCellSize)
   //   return () => window.removeEventListener("resize", updateCellSize)
   // }, [isMounted, cols])
-  
+
   //   // Handle column changes
   //   const handleColumnsChange = useCallback(
   //     (newCols: number) => {
   //       // Scale the layout to maintain proportions
   //       const scaleFactor = newCols / cols
-  
+
   //       const scaledLayout = layout.map((item) => ({
   //         ...item,
   //         x: Math.min(Math.floor(item.x * scaleFactor), newCols - item.w),
   //         w: Math.min(item.w, newCols),
   //       }))
-  
+
   //       setCols(newCols)
   //       setLayout(scaledLayout)
   //     },
   //     [cols, layout],
   //   )
 
-
-    
   const handleThemeChange = () => {
-    setTheme(prevTheme => (prevTheme === "dark" ? "light" : "dark"))
+    setTheme((prevTheme) => (prevTheme === "dark" ? "light" : "dark"))
   }
 
   const handleGridToggle = (showGrid: boolean) => {
     setShowGrid(!showGrid)
-    console.log("showGrid: ", showGrid);
+    console.log("showGrid: ", showGrid)
   }
 
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, delta } = event
 
-    setWindows(windows =>
-      windows.map(win => {
-        if (win.id === active.id.split('-')[1]) {
+    setWindows((windows) =>
+      windows.map((win) => {
+        if (win.id === active.id.split("-")[1]) {
           return {
             ...win,
             position: {
@@ -307,9 +333,9 @@ export default function GridLayoutComponents() {
   }
 
   const handleClose = (id: string) => {
-    setWindows(windows => windows.filter(win => win.id !== id))
+    setWindows((windows) => windows.filter((win) => win.id !== id))
   }
-  const addFolder= () => {
+  const addFolder = () => {
     const newFolder = {
       id: `${folder.length + 1}`,
       title: `Window ${windows.length + 1}`,
@@ -332,7 +358,9 @@ export default function GridLayoutComponents() {
   useEffect(() => {
     const updateCellSize = () => {
       // Calculate the available width for the grid
-      const containerWidth = containerRef.current ? containerRef.current.offsetWidth : window.innerWidth
+      const containerWidth = containerRef.current
+        ? containerRef.current.offsetWidth
+        : window.innerWidth
       const newCellSize = containerWidth / COLUMNS
       setCellSize(newCellSize)
     }
@@ -348,7 +376,7 @@ export default function GridLayoutComponents() {
         setLayout(newLayout)
       }
     },
-    [maximizedItem],
+    [maximizedItem]
   )
 
   const handleDragStart = useCallback(() => {
@@ -390,23 +418,22 @@ export default function GridLayoutComponents() {
     setLayout(snappedLayout)
   }, [])
 
-   const alertItemAdded = () => {
-      const Alert = () => {
-        return(
+  const alertItemAdded = () => {
+    const Alert = () => {
+      return (
         <div className="inline-flex gap-4 text-emerald-500">
           <AnimatedCircleCheckmark />
           Item {nextId} added
-          </div>
-          )
-      }
-      toastAlert( <Alert /> );
-      setTimeout(() => {
-        closeAlert();
-      }, 5000);
-    };
+        </div>
+      )
+    }
+    toastAlert(<Alert />)
+    setTimeout(() => {
+      closeAlert()
+    }, 5000)
+  }
 
   const addItem = useCallback(() => {
-
     const newItem = {
       i: `n${nextId}`,
       x: (layout.length * 2) % COLUMNS,
@@ -417,15 +444,21 @@ export default function GridLayoutComponents() {
     }
     setLayout([...layout, newItem])
     setNextId(nextId + 1)
-    alertItemAdded();
+    alertItemAdded()
     toast.custom((t) => (
       <div className="inline-flex gap-3 p-3 w-[300px] mb-12 rounded-md shadow-lg bg-black/80 backdrop-blur-md text-emerald-600">
-        <span className="transition-all duration-1000 delay-[1s]"><AnimatedCircleCheckmark className="w-[48px] h-[48px]" /></span>
+        <span className="transition-all duration-1000 delay-[1s]">
+          <AnimatedCircleCheckmark className="w-[48px] h-[48px]" />
+        </span>
         <h1>Item {nextId} added</h1>
-         <button className="absolute scale-75 -top-2 -right-2" onClick={() => toast.dismiss(t)}><AnimatedCircleX /></button>
-        
+        <button
+          className="absolute scale-75 -top-2 -right-2"
+          onClick={() => toast.dismiss(t)}
+        >
+          <AnimatedCircleX />
+        </button>
       </div>
-    ));
+    ))
     // toast(<AnimatedCircleCheckmark /> + `Item ${nextId} added`);
   }, [layout, nextId])
 
@@ -435,16 +468,24 @@ export default function GridLayoutComponents() {
       // Also remove from minimized items if it exists there
       setMinimizedItems(minimizedItems.filter((item) => item.id !== itemId))
     },
-    [layout, minimizedItems],
+    [layout, minimizedItems]
   )
 
   const updateItemTitle = useCallback(
     (itemId, newTitle) => {
-      setLayout(layout.map((item) => (item.i === itemId ? { ...item, title: newTitle } : item)))
+      setLayout(
+        layout.map((item) =>
+          item.i === itemId ? { ...item, title: newTitle } : item
+        )
+      )
       // Also update in minimized items if it exists there
-      setMinimizedItems(minimizedItems.map((item) => (item.id === itemId ? { ...item, title: newTitle } : item)))
+      setMinimizedItems(
+        minimizedItems.map((item) =>
+          item.id === itemId ? { ...item, title: newTitle } : item
+        )
+      )
     },
-    [layout, minimizedItems],
+    [layout, minimizedItems]
   )
 
   const loadLayout = useCallback((newLayout) => {
@@ -480,7 +521,7 @@ export default function GridLayoutComponents() {
         setMaximizedItem(null)
       }
     },
-    [layout, maximizedItem, previousLayout],
+    [layout, maximizedItem, previousLayout]
   )
 
   const handleMinimize = useCallback(
@@ -502,7 +543,7 @@ export default function GridLayoutComponents() {
         setLayout(layout.filter((item) => item.i !== itemId))
       }
     },
-    [layout, minimizedItems],
+    [layout, minimizedItems]
   )
 
   const handleRestore = useCallback(
@@ -517,31 +558,30 @@ export default function GridLayoutComponents() {
         setMinimizedItems(minimizedItems.filter((item) => item.id !== itemId))
       }
     },
-    [layout, minimizedItems],
+    [layout, minimizedItems]
   )
   // document.addEventListener('DOMContentLoaded', function() {
   // document.getElementById("gridToggle").onclick = (event) => handleGridToggle;
   // });
-  
-  return (
 
-        //   <div id="canvas1" className="absolute top-0 left-0 z-0 w-screen h-screen opacity-100 z-1 FadeIn">
-        //   <WallpaperMain />
-        //   </div>
-        //   <div id="canvas2"className="absolute top-0 left-0 w-screen h-screen z-2 opacity-30 FadeIn">
-        // <ShaderToyBG />
-        // </div>      <RaycastCMDK handleSelect={handleSelect} />    <MainList />
-        // <ControlComponents />    </Page>
-        
- <ContextMenu>
-    <ContextMenuTrigger>
-         <SidebarProvider>
-       <SidebarDemo />
-       <SidebarInset>
-         <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
-           {/* <div className="flex items-center gap-2 px-4"> */}
-           {/* <InteractiveGridPattern /> */}
-             {/* <Breadcrumb>
+  return (
+    //   <div id="canvas1" className="absolute top-0 left-0 z-0 w-screen h-screen opacity-100 z-1 FadeIn">
+    //   <WallpaperMain />
+    //   </div>
+    //   <div id="canvas2"className="absolute top-0 left-0 w-screen h-screen z-2 opacity-30 FadeIn">
+    // <ShaderToyBG />
+    // </div>      <RaycastCMDK handleSelect={handleSelect} />    <MainList />
+    // <ControlComponents />    </Page>
+
+    <ContextMenu>
+      <ContextMenuTrigger>
+        <SidebarProvider>
+          <SidebarDemo />
+          <SidebarInset>
+            <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12">
+              {/* <div className="flex items-center gap-2 px-4"> */}
+              {/* <InteractiveGridPattern /> */}
+              {/* <Breadcrumb>
                <BreadcrumbList>
                  <BreadcrumbItem className="hidden md:block">
                    <BreadcrumbLink href="#">
@@ -554,12 +594,12 @@ export default function GridLayoutComponents() {
                  </BreadcrumbItem>
                </BreadcrumbList>
              </Breadcrumb> */}
-           {/* </div> */}
-           <div className="flex justify-between gap-2 px-4 mb-4">
-        <div className="flex items-center space-x-4">
-        <SidebarTrigger className="-ml-1" />
-        <Separator orientation="vertical" className="h-4 mr-2" />
-        {/* <Button
+              {/* </div> */}
+              <div className="flex justify-between gap-2 px-4 mb-4">
+                <div className="flex items-center space-x-4">
+                  <SidebarTrigger className="-ml-1" />
+                  <Separator orientation="vertical" className="h-4 mr-2" />
+                  {/* <Button
           onClick={addFolder}
           size="xs"
           variant="outline"
@@ -567,54 +607,69 @@ export default function GridLayoutComponents() {
         >
           Add Window
         </Button> */}
-          <Button size="xs" onClick={addItem}>Add Component</Button>
-           <Button size="xs" onClick={addWindow}>Add Component</Button>
-          <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
-            <DrawerTrigger asChild>
-              <Button size="xs" variant="outline">Save/Load Layout</Button>
-             
-            </DrawerTrigger>
-            <DrawerContent>
-              <LayoutDrawer currentLayout={layout} onLoadLayout={loadLayout} />
-            </DrawerContent>
-          </Drawer>
-        </div>
-        <div className="inline-flex items-center space-x-4">
-        {/* <span className="relative flex items-center">
+                  <Button size="xs" onClick={addItem}>
+                    Add Component
+                  </Button>
+                  <Button size="xs" onClick={addWindow}>
+                    Add Component
+                  </Button>
+                  <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
+                    <DrawerTrigger asChild>
+                      <Button size="xs" variant="outline">
+                        Save/Load Layout
+                      </Button>
+                    </DrawerTrigger>
+                    <DrawerContent>
+                      <LayoutDrawer
+                        currentLayout={layout}
+                        onLoadLayout={loadLayout}
+                      />
+                    </DrawerContent>
+                  </Drawer>
+                </div>
+                <div className="inline-flex items-center space-x-4">
+                  {/* <span className="relative flex items-center">
           <GridColumns gridCols={cols} />
           </span> */}
-          <span className="absolute -mt-[60px] ml-[81%] flex items-center">
-{/* <NewWidget/> */}
-{/* <TabbedWindowManager /> */}
-          <Button className="border-2 border-zinc-200"variant="ghost" size="icon" onClick={addItem}>
-            <SwitchTheme
-              width={32}
-              height={32}
-            />
-          </Button>
-         
-          </span>
-       {/* <Button size="lg" variant="default">
+                  <span className="absolute -mt-[60px] ml-[81%] flex items-center">
+                    {/* <NewWidget/> */}
+                    {/* <TabbedWindowManager /> */}
+                    <Button
+                      className="border-2 border-zinc-200"
+                      variant="ghost"
+                      size="icon"
+                      onClick={addItem}
+                    >
+                      <SwitchTheme width={32} height={32} />
+                    </Button>
+                  </span>
+                  {/* <Button size="lg" variant="default">
         <MiniIconSelector selectedIcon={selectedIcon} onSelectIcon={setSelectedIcon} />
         </Button> */}
-          {/* <span id="gridToggle" className="absolute -top-[18px] right-[72px] scale-150 text-gradient-to-tr from-neutral-9500 from-25% via-red-500 via-50% to-neutral-950 to-100% flex items-center" onClick={!showGrid ? handleGridToggle : handleGridToggle  }> */}
-          {/* <AnimatedGridToggle
+                  {/* <span id="gridToggle" className="absolute -top-[18px] right-[72px] scale-150 text-gradient-to-tr from-neutral-9500 from-25% via-red-500 via-50% to-neutral-950 to-100% flex items-center" onClick={!showGrid ? handleGridToggle : handleGridToggle  }> */}
+                  {/* <AnimatedGridToggle
           width={12}
           height={12}
           checked={showGrid}
           // onChange={handleGridToggle}
           // onClick={handleGridToggle}
           /> */}
-          <div className="flex items-center space-x-3">
-            {/* <ColumnAdjuster columns={cols} onColumnsChange={handleColumnsChange} /> */}
-            <ThemeToggle />
-            <div className="flex items-center space-x-2">
-              <Switch id="show-grid" checked={showGrid} onCheckedChange={(checked: boolean) => setShowGrid(checked)} />
-              <Label htmlFor="show-grid">Show Grid</Label>
-            </div>
-          </div>
-            
-          {/* <GridIcon 
+                  <div className="flex items-center space-x-3">
+                    {/* <ColumnAdjuster columns={cols} onColumnsChange={handleColumnsChange} /> */}
+                    <ThemeToggle />
+                    <div className="flex items-center space-x-2">
+                      <Switch
+                        id="show-grid"
+                        checked={showGrid}
+                        onCheckedChange={(checked: boolean) =>
+                          setShowGrid(checked)
+                        }
+                      />
+                      <Label htmlFor="show-grid">Show Grid</Label>
+                    </div>
+                  </div>
+
+                  {/* <GridIcon 
             width={12}
             height={12}
             strokeWidth={6}
@@ -623,12 +678,12 @@ export default function GridLayoutComponents() {
             id="show-grid"
             checked={showGrid}
             onCheckedChange={setShowGrid} /> */}
-          {/* <Label htmlFor="show-grid">Show Grid</Label> */}
-          {/* </span> */}
-        </div>
-      </div>
-         </header>
-    {/* <DndContext onDragEnd={handleDragEnd}>
+                  {/* <Label htmlFor="show-grid">Show Grid</Label> */}
+                  {/* </span> */}
+                </div>
+              </div>
+            </header>
+            {/* <DndContext onDragEnd={handleDragEnd}>
     <div className="h-full p-4 pt-0 -mt-3">
       
       <div
@@ -657,7 +712,7 @@ export default function GridLayoutComponents() {
         >
  */}
 
-          {/* <DndContext onDragEnd={handleDragEnd}>
+            {/* <DndContext onDragEnd={handleDragEnd}>
             
             <div className="relative w-full h-screen overflow-hidden bg-gray-800">
               {windows.map((window) => (
@@ -686,7 +741,7 @@ export default function GridLayoutComponents() {
             </div>
           </DndContext> */}
 
-{/* 
+            {/* 
           {layout.map((item) => (
             <div key={item.i} className="h-full grid-item" data-grid-item={item.i}>
               <ResizableWindow />
@@ -743,16 +798,16 @@ export default function GridLayoutComponents() {
      </div>
     </div>
   </DndContext> */}
-  <GridLayoutComponent/>
-{/* <div className="w-100vw h-100vh">
+            <GridLayoutComponent />
+            {/* <div className="w-100vw h-100vh">
 <WindowManager key={""} id={""} initialTitle={""} onClose={function (id: string): void {
             throw new Error("Function not implemented.");
           } } style={undefined} children={""} x={0} y={0} />
 </div> */}
-       </SidebarInset>
-     </SidebarProvider>
-    </ContextMenuTrigger>
-    <PreviewMacOsContextMenu />
+          </SidebarInset>
+        </SidebarProvider>
+      </ContextMenuTrigger>
+      <PreviewMacOsContextMenu />
     </ContextMenu>
-)
+  )
 }

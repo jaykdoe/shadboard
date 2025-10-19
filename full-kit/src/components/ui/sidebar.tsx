@@ -58,7 +58,7 @@ export function useSidebar() {
   return context
 }
 
-type SidebarProviderProps = ComponentProps<"div"> & {
+export type SidebarProviderProps = ComponentProps<"div"> & {
   defaultOpen?: boolean
   open?: boolean
   onOpenChange?: (open: boolean) => void

@@ -89,12 +89,12 @@ import {
 import { DynamicIcon } from "@/components/dynamic-icon"
 import { CommandMenu } from "@/components/layout/command-menu"
 import type { VisibilityState, LayoutOffset } from '@/lib/types';
-import type { SidebarProps } from "@/components/ui/sidebar"
+import type { SidebarProviderProps } from "@/components/ui/sidebar"
 import { motion, AnimatePresence, useAnimate } from 'framer-motion';
 import InterfaceSettings from './InterfaceSettings';
 
 export type LeftToolbarState = 'closed' | 'icons' | 'full';
-interface LefSidebarProps extends React.HTMLAttributes<HTMLDivElement>, SidebarProps {
+interface LeftSidebarProps extends React.HTMLAttributes<HTMLDivElement>, SidebarProviderProps {
   state: LeftToolbarState;
   onSetState: (state: LeftToolbarState) => void;
   headerVisibility: VisibilityState;
@@ -333,7 +333,7 @@ export function AppSidebar({
 
   return (
     <>
-      <SidebarWrapper collapsible="icon" side={isRTL ? "right" : "left"}>
+      <SidebarWrapper collapsible="icon" side={isRTL ? "right" : "left"} variant="sidebar">
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>

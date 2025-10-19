@@ -4,12 +4,14 @@ import type { Session } from "next-auth"
 import type { ReactNode } from "react"
 
 import { SettingsProvider } from "@/contexts/settings-context"
-// import { SidebarProvider } from "@/components/ui/sidebar"
+import { SidebarProvider } from "@/components/ui/sidebar"
 import { DirectionProvider } from "./direction-provider"
 import { ModeProvider } from "./mode-provider"
 import { NextAuthProvider } from "./next-auth-provider"
-import { SidebarProviders as SidebarProvider } from "./sidebar-provider"
+import { SidebarLeftProvider } from "./sidebar-provider"
+import { SidebarRightProvider } from "./sidebar-right-provider"
 import { ThemeProvider } from "./theme-provider"
+import {SidebarStandardProvider} from "./sidebar-16-provider"
 
 export function Providers({
   session,
@@ -28,15 +30,19 @@ export function Providers({
     <SettingsProvider locale={locale}>
       <ModeProvider>
         <ThemeProvider>
-          <SidebarProvider dictionary={dictionary}>
+          {/* <SidebarProvider dictionary={dictionary}> */}
             <DirectionProvider direction={direction}>
               <NextAuthProvider session={session}>
-                {/* <SidebarProvider> */}
-                  {children}
-                {/* </SidebarProvider> */}
+                {/* <SidebarStandardProvider> */}
+                <SidebarLeftProvider dictionary={dictionary}>
+                  {/* <SidebarRightProvider dictionary={dictionary}> */}
+                    {children}
+                  {/* </SidebarRightProvider> */}
+                </SidebarLeftProvider>
+                {/* </SidebarStandardProvider> */}
               </NextAuthProvider>
             </DirectionProvider>
-          </SidebarProvider>
+          {/* </SidebarProvider> */}
         </ThemeProvider>
       </ModeProvider>
     </SettingsProvider>

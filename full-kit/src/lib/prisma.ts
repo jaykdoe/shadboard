@@ -1,16 +1,20 @@
-import { PrismaClient } from "@prisma/client"
+import { PrismaClient } from '@/prisma/generated/prisma/index'
 
-const prismaClientSingleton = () => new PrismaClient()
-
+// Add PrismaClient to the Node.js global type
 declare global {
-  // Prevent TypeScript from complaining about the global prisma variable
-  // eslint-disable-next-line no-var
-  var prisma: undefined | ReturnType<typeof prismaClientSingleton>
+  var prisma: PrismaClient | undefined
 }
 
-const db = globalThis.prisma ?? prismaClientSingleton()
+// Configure Prisma client
+const prisma = global.prisma || new PrismaClient({
+  log: process.env.NODE_ENV === 'development' 
+    ? ['query', 'error', 'warn'] 
+    : ['error']
+})
 
-// If not in production, reuse the Prisma instance across hot reloads
-if (process.env.NODE_ENV !== "production") globalThis.prisma = db
+// In development, prevent multiple instances of Prisma Client
+if (process.env.NODE_ENV !== 'production') {
+  global.prisma = prisma
+}
 
-export { db }
+export default prisma

@@ -39,6 +39,12 @@
       ],
       "@/api/*": [
         "./src/api/*"
+      ],
+      "@/configs/*": [
+        "./src/configs/*"
+      ],
+      "@/prisma/*": [
+        "./prisma/*"
       ]
     },
   },

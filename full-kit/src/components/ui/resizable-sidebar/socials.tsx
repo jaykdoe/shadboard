@@ -1,7 +1,7 @@
 // import { getGithubStars } from "@/app/actions/github";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { RiGithubFill, RiTwitterXFill } from "@remixicon/react";
+import { RiGithubFill, RiTwitterXFill } from "react-icons/ri";
 import Link from "next/link";
 
 export default async function Socials() {

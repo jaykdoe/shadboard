@@ -4,8 +4,9 @@ import type { DictionaryType } from "@/lib/get-dictionary"
 
 import { AppSidebarInset } from "../components/ui/resizable-sidebar/app-sidebar-inset";
 
-import { AppSidebar } from "../components/ui/resizable-sidebar/resizable-sidebar";
+import { AppSidebar, LeftToolbarState } from "../components/ui/resizable-sidebar/resizable-sidebar";
 import { SidebarProvider } from "../components/ui/sidebar-resizable";
+import { VisibilityState } from "@/lib/types";
 
 
 type SidebarProvidersProps = {
@@ -13,7 +14,7 @@ type SidebarProvidersProps = {
 	dictionary: DictionaryType;
 };
 
-export async function SidebarProviders({ children, dictionary }: SidebarProvidersProps) {
+export async function SidebarLeftProvider({ children, dictionary }: SidebarProvidersProps) {
 	const cookieStore = await cookies();
 
 	const sidebarState = cookieStore.get("sidebar:state")?.value;
@@ -34,7 +35,16 @@ export async function SidebarProviders({ children, dictionary }: SidebarProvider
 		// 	disableTransitionOnChange
 		// >
 			<SidebarProvider defaultOpen={defaultOpen} defaultWidth={sidebarWidth}>
-				<AppSidebar dictionary={dictionary}>
+				<AppSidebar
+				dictionary={dictionary}
+				state={"closed"}
+				
+				// onSetState={function (state: LeftToolbarState): void { throw new Error("Function not implemented."); } }
+				// headerVisibility={"show"}
+				// onHeaderVisibilityChange={function (value: VisibilityState): void {	throw new Error("Function not implemented."); } }
+				// footerVisibility={"show"}
+				// onFooterVisibilityChange={function (value: VisibilityState): void {	throw new Error("Function not implemented."); } }
+				>
 					{/* <AppSidebarInset> */}
 						{children}
 					{/* </AppSidebarInset> */}

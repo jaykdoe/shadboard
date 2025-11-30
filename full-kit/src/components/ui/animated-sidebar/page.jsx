@@ -319,7 +319,7 @@ function generateTreeHTML(data) {
 }
 
 if (typeof window !== 'undefined') {
-document.querySelector('sidebar-tree').innerHTML = generateTreeHTML(TREE_DATA);
+document.querySelector('sidebar-tree')!.innerHTML = generateTreeHTML(TREE_DATA);
 
 
 class SidebarTree extends HTMLElement {

@@ -16,6 +16,7 @@ import { toast } from "@/hooks/use-toast"
 import { AppSidebar } from "@/components/ui/resizable-sidebar/resizable-sidebar"
 import { Footer } from "@/components/layout/footer"
 import { VerticalLayoutHeader } from "@/components/layout/vertical-layout/vertical-layout-header"
+// import AnimatedSidebar from "@/components/ui/animated-sidebar/page"
 
 interface VerticalLayoutProps {
   children: React.ReactNode

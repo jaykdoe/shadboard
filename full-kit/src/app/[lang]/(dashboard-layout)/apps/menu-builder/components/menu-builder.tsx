@@ -1,12 +1,13 @@
 "use client"
 
-import '@/components/menu-builder/styles/styles.css';
+import '@/app/[lang]/(dashboard-layout)/apps/menu-builder/styles/styles.css';
 import { useState, useRef, useEffect, useMemo } from "react"
 import * as LucideIcons from "lucide-react"
 import { Link, Plus, Trash2, Pencil, Palette, GripVertical, FolderCheck, AppWindow } from 'lucide-react'
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
-import SwitchSquare from "@/components/menu-builder/components/ui/switch-2"
+import SwitchSquare from "@/app/[lang]/(dashboard-layout)/apps/menu-builder/components/ui/switch-2"
+
 import { Label } from "@/components/ui/label"
 import {
   DndContext,
@@ -25,8 +26,8 @@ import { ColorPickerPopup } from "./color-picker-popup"
 import { cn } from "@/lib/utils"
 import { motion, MotionConfig } from 'motion/react';
 import useClickOutside from '@/hooks/useClickOutside';
-import { type AppControlState, setOpenApp } from "@/app/redux/slice/appControl.slice";
-import { useAppDispatch, useAppSelector } from "@/app/redux/hook";
+// import { type AppControlState, setOpenApp } from "@/app/redux/slice/appControl.slice";
+// import { useAppDispatch, useAppSelector } from "@/app/redux/hook";
 import { AnimatedTooltip } from "./animated-tooltip";
 import { LinkApps } from "./animated-dropdowns/link-apps";
 import { LinkTypes } from "./animated-dropdowns/link-types";
@@ -67,6 +68,9 @@ interface IconButton {
   linkSettings?: string | undefined
   tooltipTitle?: string
   tooltipSubtitle?: string
+  borderWidth?: number | string | undefined
+  borderColor?: string | undefined
+  borderStyle?: "solid" | "dotted" | "dashed" | "double" | "groove" | "ridge" | "inset" | "outset" | "none" | "hidden"
 }
 
 interface ButtonGroup {
@@ -170,10 +174,10 @@ function MenuBuilder({ initialGroups, onGroupsChange }: MenuBuilderProps) {
   const [showBackgroundPicker, setShowBackgroundPicker] = useState(false)
   const [showLinkSelector, setShowLinkSelector] = useState(false)
 
-  const editButtonRef = useRef<HTMLButtonElement>(null)
-  const colorButtonRef = useRef<HTMLButtonElement>(null)
-  const bgButtonRef = useRef<HTMLButtonElement>(null)
-  const linkButtonRef = useRef<HTMLButtonElement>(null)
+  const editButtonRef = useRef<HTMLButtonElement | null>(null)
+  const colorButtonRef = useRef<HTMLButtonElement  | null>(null)
+  const bgButtonRef = useRef<HTMLButtonElement | null>(null)
+  const linkButtonRef = useRef<HTMLButtonElement | null>(null)
   const iconSelectorRef = useRef<HTMLDivElement>(null)
   const colorPickerRef = useRef<HTMLDivElement>(null)
   const bgPickerRef = useRef<HTMLDivElement>(null)
@@ -424,7 +428,9 @@ function MenuBuilder({ initialGroups, onGroupsChange }: MenuBuilderProps) {
   const activeItem = getActiveItem()
   const [overId, setOverId] = useState<string | null>(null)
   const [isOverValidTarget, setIsOverValidTarget] = useState(false)
-
+  const [backgroundEnabled, setBackgroundEnabled] = useState(false)
+  const [backgroundTransparency, setBackgroundTransparency] = useState<number>(0)
+  
   const isValidDropTarget = (active: string | null, over: string | null) => {
     if (!active || !over) return false
     if (activeType === "button") {
@@ -594,11 +600,13 @@ function MenuBuilder({ initialGroups, onGroupsChange }: MenuBuilderProps) {
       {showBackgroundPicker && editingButton && bgButtonRef.current && (
         <BackgroundColorPickerPopup
           ref={bgPickerRef}
+          isBackgroundEnabled={backgroundEnabled}
           currentColor={
             groups
               .find((g) => g.id === editingButton.groupId)
               ?.buttons.find((b) => b.id === editingButton.buttonId)?.backgroundColor || "#6b7280"
           }
+          currentTransparency={backgroundTransparency}
           anchorElement={bgButtonRef.current}
           onSelect={(color) => {
             updateButton(editingButton.groupId, editingButton.buttonId, { backgroundColor: color })
@@ -657,10 +665,10 @@ interface DraggableGroupProps {
   onDeleteButton: (buttonId: string) => void
   onEditButton: (buttonId: string) => void
   editingButton: { groupId: string; buttonId: string } | null
-  editButtonRef: React.RefObject<HTMLButtonElement>
-  colorButtonRef: React.RefObject<HTMLButtonElement>
-  bgButtonRef: React.RefObject<HTMLButtonElement>
-  linkButtonRef: React.RefObject<HTMLButtonElement>
+  editButtonRef: React.RefObject<HTMLButtonElement | null>
+  colorButtonRef: React.RefObject<HTMLButtonElement | null>
+  bgButtonRef: React.RefObject<HTMLButtonElement | null>
+  linkButtonRef: React.RefObject<HTMLButtonElement | null>
   onShowIconSelector: () => void
   onShowColorPicker: () => void
   onShowBackgroundPicker: () => void
@@ -754,10 +762,10 @@ interface DraggableButtonProps {
   onDelete: () => void
   isEditing: boolean
   onEdit: () => void
-  editButtonRef: React.RefObject<HTMLButtonElement>
-  colorButtonRef: React.RefObject<HTMLButtonElement>
-  bgButtonRef: React.RefObject<HTMLButtonElement>
-  linkButtonRef: React.RefObject<HTMLButtonElement>
+  editButtonRef: React.RefObject<HTMLButtonElement | null>
+  colorButtonRef: React.RefObject<HTMLButtonElement | null>
+  bgButtonRef: React.RefObject<HTMLButtonElement | null>
+  linkButtonRef: React.RefObject<HTMLButtonElement | null>
   onShowIconSelector: () => void
   onShowColorPicker: () => void
   onShowBackgroundPicker: () => void
@@ -802,6 +810,21 @@ function DraggableButton({
     }
   ];
 
+  const handleButtonClick = () => {
+  if (isEditMode) {
+    onEdit();
+    return;
+  }
+
+  if (button.linkSettings?.type === "app" && button.linkSettings.appId) {
+    const appKey = button.linkSettings.appId as AppKey;
+    const isOpen = appControl[appKey].isShow;
+    dispatch(setOpenApp({ app: appKey, isShow: !isOpen }));
+  }
+
+  // TODO: add URL/folder handling later
+};
+
   return (
     <MotionConfig transition={{ duration: 1.5, ease: "easeInOut" }}>
     <div
@@ -811,13 +834,14 @@ function DraggableButton({
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
     >
+      
       <div
         {...attributes}
         {...listeners}
-        onClick={onEdit}
+        onClick={handleButtonClick}
         className={cn(
           "flex items-center justify-center w-12 h-12 rounded-lg transition-all cursor-grab active:cursor-grabbing",
-          isEditMode && "ring-2 ring-primary/50",
+          isEditMode && "ring-2 ring-neutral-950 gap-2",
           isDragging && "flex items-center justify-center w-12 h-12 rounded-lg transition-all cursor-grab active:cursor-grabbing dragging-item-overlay",
         )}
         style={{ backgroundColor: button.backgroundColor }}
@@ -905,7 +929,7 @@ function DraggableButton({
 import { forwardRef } from "react"
 import { createPortal } from "react-dom"
 import { Input } from "@/components/ui/input"
-import { contains } from "jquery"
+// import { contains } from "jquery"
 import { FaCloudShowersWater } from 'react-icons/fa6';
 
 const PRESET_COLORS = [
@@ -932,7 +956,7 @@ const PRESET_COLORS = [
 ]
 
 interface BackgroundColorPickerPopupProps {
-  isBackgroundEnabled?: boolean
+  isBackgroundEnabled: boolean
   currentColor: string
   currentTransparency: number
   anchorElement: HTMLElement
@@ -941,7 +965,7 @@ interface BackgroundColorPickerPopupProps {
 }
 
 const BackgroundColorPickerPopup = forwardRef<HTMLDivElement, BackgroundColorPickerPopupProps>(
-  function BackgroundColorPickerPopup({ isBackgroundEnabled, currentColor, currentTransparency, anchorElement, onSelect, onClose }, ref) {
+  function BackgroundColorPickerPopup({ isBackgroundEnabled, currentColor, currentTransparency, anchorElement, onSelect, onClose }, ref: any) {
     const [color, setColor] = useState(currentColor)
     const [position, setPosition] = useState({ top: 0, left: 0 })
     const [backgroundTransparency, setBackgroundTransparency] = useState(currentTransparency)
@@ -1322,9 +1346,9 @@ const LinkSelectorPopup = forwardRef<HTMLDivElement, LinkSelectorPopupProps>(
           <div className="w-full">
             <LinkTypes actions={linkTypes}/>
           </div>
-          <div className="w-full">
+          {/* <div className="w-full">
             <LinkApps actions={linkApps}/>
-          </div>
+          </div> */}
           <div className="grid grid-cols-5 gap-2 mb-3">
                     
 
@@ -1350,13 +1374,13 @@ const LinkSelectorPopup = forwardRef<HTMLDivElement, LinkSelectorPopupProps>(
             /> */}
             </div>
             <div>
-            <Input
+            {/* <Input
               type="text"
               value={link}
               onChange={(e) => setLink(e.target.value)}
               placeholder="#000000"
               className="flex-1 font-mono text-sm border-2 border-black/90 bg-black/80"
-            />
+            /> */}
           </div>
         </div>
 

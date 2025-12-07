@@ -78,22 +78,22 @@ const allActions = [
   },
 ]
 
-  const allLinks: { id: number; description: string; end: string; label: string, icon: string, category: string }[] = [
-      { id: 0, description: "To-do List application", end: "appTodoList", label: "To-do List", icon: "📝", category: "Productivity" },
-      { id: 1, description: "Notes application", end: "appNote", label: "Notes", icon: "📝", category: "Productivity" },
-      { id: 2, description: "Pomodoro timer application", end: "appPomodoro", label: "Pomodoro", icon: "⏱️", category: "Productivity" },
-      { id: 3, description: "YouTube video player", end: "appYoutube", label: "YouTube", icon: "📺", category: "Entertainment" },
-      { id: 4, description: "Music information display", end: "appMusicInfo", label: "Music Info", icon: "🎵", category: "Entertainment" },
-      { id: 5, description: "Wallpaper changer", end: "appChangeWallpaper", label: "Change Wallpaper", icon: "🖼️", category: "Utilities" },
-      { id: 6, description: "Drawer menu application", end: "appDrawerMenu", label: "Drawer Menu", icon: "☰", category: "Navigation" },
-      { id: 7, description: "Draw.io diagram editor", end: "appDrawio", label: "Draw.io", icon: "✏️", category: "Tools" },
-      { id: 8, description: "Weather information display", end: "appWeather", label: "Weather", icon: "🌤️", category: "Utilities" },
-      { id: 9, description: "System settings", end: "appSettings", label: "Settings", icon: "⚙️", category: "System" },
-      { id: 10, description: "Bookmark manager", end: "appBookmark", label: "Bookmarks", icon: "🔖", category: "Productivity" },
-      { id: 11, description: "Image editing tool", end: "appImageEditor", label: "Image Editor", icon: "🖼️", category: "Tools" },
-      { id: 12, description: "News feeds aggregator", end: "appNewsFeeds", label: "News Feeds", icon: "📰", category: "Entertainment" },
-      { id: 13, description: "Testing window for development", end: "appTesting", label: "Testing Window", icon: "🧪", category: "Development" },
-      { id: 14, description: "Shader visualization tool", end: "appShaders", label: "Shaders", icon: "🎨", category: "Development" },
+  const allLinks: { id: number; description: string; end: string; label: string, icon: string, category: string, url: string }[] = [
+      { id: 0, description: "To-do List application", end: "appTodoList", label: "To-do List", icon: "📝", category: "Productivity", url: "/en/apps/to-do" },
+      { id: 1, description: "Notes application", end: "appNote", label: "Notes", icon: "📝", category: "Productivity", url: "/en/apps/notes" },
+      { id: 2, description: "Pomodoro timer application", end: "appPomodoro", label: "Pomodoro", icon: "⏱️", category: "Productivity", url: "/en/apps/pomodoro" },
+      { id: 3, description: "YouTube video player", end: "appYoutube", label: "YouTube", icon: "📺", category: "Entertainment", url: "/en/apps/youtube" },
+      { id: 4, description: "Music information display", end: "appMusicInfo", label: "Music Info", icon: "🎵", category: "Entertainment", url: "/en/apps/music" },
+      { id: 5, description: "Wallpaper changer", end: "appChangeWallpaper", label: "Change Wallpaper", icon: "🖼️", category: "Utilities", url: "/en/apps/wallpaper" },
+      { id: 6, description: "Drawer menu application", end: "appDrawerMenu", label: "Drawer Menu", icon: "☰", category: "Navigation", url: "/en/apps/drawer" },
+      { id: 7, description: "Draw.io diagram editor", end: "appDrawio", label: "Draw.io", icon: "✏️", category: "Tools", url: "/en/apps/draw" },
+      { id: 8, description: "Weather information display", end: "appWeather", label: "Weather", icon: "🌤️", category: "Utilities", url: "/en/apps/weather" },
+      { id: 9, description: "System settings", end: "appSettings", label: "Settings", icon: "⚙️", category: "System", url: "/en/apps/settings" },
+      { id: 10, description: "Bookmark manager", end: "appBookmark", label: "Bookmarks", icon: "🔖", category: "Productivity", url: "/en/apps/bookmars" },
+      { id: 11, description: "Image editing tool", end: "appImageEditor", label: "Image Editor", icon: "🖼️", category: "Tools", url: "/en/apps/image-editor" },
+      { id: 12, description: "News feeds aggregator", end: "appNewsFeeds", label: "News Feeds", icon: "📰", category: "Entertainment", url: "/en/apps/news" },
+      { id: 13, description: "Testing window for development", end: "appTesting", label: "Testing Window", icon: "🧪", category: "Development", url: "/en/apps/testing" },
+      { id: 14, description: "Shader visualization tool", end: "appShaders", label: "Shaders", icon: "🎨", category: "Development", url: "/en/apps/shaders" },
     ];
 
   const linkTypes = [
@@ -210,7 +210,7 @@ export function LinkApps({ actions = allLinks }: { actions?: Action[] }) {
   return (
     <div className="w-full max-w-xl mx-auto min-w-[400px] max-h-[300px]">
       <div className="relative flex flex-col justify-start items-center max-h-[300px]">
-        <div className="w-full max-w-sm sticky top-0 bg-background z-10 pt-4 pb-1">
+        <div className="w-full max-w-sm sticky top-0 bg-transparent rounded-lg p-1 z-10 pt-4 pb-1">
           <label className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1 block" htmlFor="search">
             Search Commands
           </label>
@@ -269,7 +269,7 @@ export function LinkApps({ actions = allLinks }: { actions?: Action[] }) {
                   {result.actions.map((action) => (
                     <motion.li
                       key={action.id}
-                      className="px-3 py-2 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-zinc-900 cursor-pointer rounded-md transition-colors"
+                      className="px-3 py-2 flex items-center justify-between hover:bg-gray-100 dark:hover:bg-zinc-900 cursor-pointer rounded-md transition-colors custom-scrollbar"
                       variants={item}
                       layout
                       onClick={() => setSelectedAction(action)}

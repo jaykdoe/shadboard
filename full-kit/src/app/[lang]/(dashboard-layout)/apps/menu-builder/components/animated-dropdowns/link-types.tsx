@@ -2,7 +2,27 @@
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import { Input } from "@/components/ui/input"
 import { Search, Send, BarChart2, Globe, Video, PlaneTakeoff, AudioLines, AppWindow, FolderCheck, Link } from "lucide-react"
+import { LinkApps } from "./link-apps";
+
+  const allLinks: { id: number; description: string; end: string; label: string, icon: string, category: string }[] = [
+      { id: 0, description: "To-do List application", end: "appTodoList", label: "To-do List", icon: "📝", category: "Productivity" },
+      { id: 1, description: "Notes application", end: "appNote", label: "Notes", icon: "📝", category: "Productivity" },
+      { id: 2, description: "Pomodoro timer application", end: "appPomodoro", label: "Pomodoro", icon: "⏱️", category: "Productivity" },
+      { id: 3, description: "YouTube video player", end: "appYoutube", label: "YouTube", icon: "📺", category: "Entertainment" },
+      { id: 4, description: "Music information display", end: "appMusicInfo", label: "Music Info", icon: "🎵", category: "Entertainment" },
+      { id: 5, description: "Wallpaper changer", end: "appChangeWallpaper", label: "Change Wallpaper", icon: "🖼️", category: "Utilities" },
+      { id: 6, description: "Drawer menu application", end: "appDrawerMenu", label: "Drawer Menu", icon: "☰", category: "Navigation" },
+      { id: 7, description: "Draw.io diagram editor", end: "appDrawio", label: "Draw.io", icon: "✏️", category: "Tools" },
+      { id: 8, description: "Weather information display", end: "appWeather", label: "Weather", icon: "🌤️", category: "Utilities" },
+      { id: 9, description: "System settings", end: "appSettings", label: "Settings", icon: "⚙️", category: "System" },
+      { id: 10, description: "Bookmark manager", end: "appBookmark", label: "Bookmarks", icon: "🔖", category: "Productivity" },
+      { id: 11, description: "Image editing tool", end: "appImageEditor", label: "Image Editor", icon: "🖼️", category: "Tools" },
+      { id: 12, description: "News feeds aggregator", end: "appNewsFeeds", label: "News Feeds", icon: "📰", category: "Entertainment" },
+      { id: 13, description: "Testing window for development", end: "appTesting", label: "Testing Window", icon: "🧪", category: "Development" },
+      { id: 14, description: "Shader visualization tool", end: "appShaders", label: "Shaders", icon: "🎨", category: "Development" },
+    ];
 
 // --- Hook Definition ---
 function useDebounce<T>(value: T, delay = 500): T {
@@ -70,6 +90,7 @@ export function LinkTypes({ actions = linkTypes }: { actions?: Action[] }) {
   const [isTyping, setIsTyping] = useState(false)
   const [selectedAction, setSelectedAction] = useState<Action | null>(null)
   const debouncedQuery = useDebounce(query, 200)
+  const [link, setLink] = useState<string>("")
 
   useEffect(() => {
     if (!isFocused) {
@@ -149,9 +170,9 @@ export function LinkTypes({ actions = linkTypes }: { actions?: Action[] }) {
   return (
     <div className="w-full max-w-xl mx-auto min-w-[400px]">
       <div className="relative flex flex-col justify-start items-center max-h-[300px]">
-        <div className="w-full max-w-sm sticky top-0 bg-background z-10 pt-4 pb-1">
+        <div className="w-full max-w-sm sticky top-0 bg-transparent rounded-lg p-1 z-10 pt-4 pb-1">
           <label className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-1 block" htmlFor="search">
-            Search Commands
+            Menu Link Types
           </label>
           <div className="relative">
             {/* Native Input Replacement */}
@@ -237,6 +258,21 @@ export function LinkTypes({ actions = linkTypes }: { actions?: Action[] }) {
             )}
           </AnimatePresence>
         </div>
+        {selectedAction?.label === "App" ?
+        <div className="w-full">
+          <LinkApps actions={allLinks}/>
+        </div>
+        :
+        <div className="w-full p-3">
+        <Input
+          type="text"
+          value={link}
+          onChange={(e) => setLink(e.target.value)}
+          placeholder="#000000"
+          className="w-full h-9 pl-3 pr-9 py-1.5 text-sm rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-black focus:outline-none focus:ring-2 focus:ring-gray-200 dark:focus:ring-gray-800 transition-all placeholder:text-gray-400"
+        />
+        </div>
+         }
       </div>
     </div>
   )

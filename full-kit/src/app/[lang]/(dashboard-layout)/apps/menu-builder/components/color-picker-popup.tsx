@@ -5,8 +5,8 @@ import { createPortal } from "react-dom"
 import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Slider } from "@/components/ui/slider"
-import { Switch } from "@/components/menu-builder/components/ui/switch"
-import SwitchSquare from "@/components/menu-builder/components/ui/switch-2"
+import { Switch } from "@/app/[lang]/(dashboard-layout)/apps/menu-builder/components/ui/switch"
+import SwitchSquare from "@/app/[lang]/(dashboard-layout)/apps/menu-builder/components/ui/switch-2"
 import { Label } from "@/components/ui/label"
 import useClickOutside from '@/hooks/useClickOutside'
 

@@ -1,9 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { EditableIcon } from "@/components/menu-builder/components/editable-icon"
-import { StatefulEditableIcon } from "@/components/menu-builder/components/stateful-editable-icon"
-import { MenuBuilder } from "@/components/menu-builder/components/menu-builder"
+import { EditableIcon } from "../components/editable-icon"
+import { StatefulEditableIcon } from "../components/stateful-editable-icon"
+import MenuBuilder from "../components/menu-builder"
 
 interface ColorSettings {
   fillColor: string
